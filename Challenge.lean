@@ -8,7 +8,7 @@ public import Mathlib.Basic.Real.Basic
 public import Mathlib.Data.Nat.PrimeFin
 public import Mathlib.Data.Set.Card
 public import Mathlib.Order.Interval.Finset.Nat
-public import Mathlib.Topology.Algebra.Order.Field
+public import Mathlib.Topology.Algebra.Ring.Real
 
 /-!
 # Erdos problem 690, the natural-density classification
