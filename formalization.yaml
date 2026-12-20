@@ -1,0 +1,116 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Erdos 690: Prime-factor density unimodality"
+  description: >-
+    An unconditional Lean proof that the prime-factor density sequence is
+    unimodal exactly for the first three positions, using elementary
+    Chebyshev and Mertens estimates in the full infinite tail.
+  authors: ["Jonas Whidden"]
+  license: "Apache-2.0"
+  responsible_maintainers: ["Jonas Whidden"]
+
+classification:
+  arxiv: ["math.NT"]
+  msc2020: ["11A25", "03B35"]
+
+sources:
+  - title: "Resolution of Erdos' problems about unimodularity"
+    authors: ["Stijn Cambie"]
+    id: "arXiv:2501.10333"
+    type: "article"
+    location: "https://arxiv.org/abs/2501.10333"
+    relationship: "formalizes"
+    note: "Finite density formula, positive cases, and initial counterexamples."
+    license: "unknown"
+    author_endorsement: "not-contacted"
+  - title: "A Complete Answer to Erdos Problem 690"
+    authors: ["Shouqiao Wang", "Davide Crapis"]
+    id: "arXiv:2605.08542v1"
+    type: "article"
+    location: "https://arxiv.org/abs/2605.08542v1"
+    relationship: "adapts"
+    note: >-
+      Complete classification and descent-before-ascent strategy. The
+      formalization replaces the sharp analytic premise by elementary
+      estimates and retains a finite/tail split at 38000.
+    license: "unknown"
+    author_endorsement: "not-contacted"
+  - title: "Sharper bounds for the Chebyshev function theta(x)"
+    authors: ["S. Broadbent", "H. Kadiri", "A. Lumley", "N. Ng", "K. Wilk"]
+    id: "arXiv:2002.11068"
+    type: "article"
+    location: "https://arxiv.org/abs/2002.11068"
+    relationship: "background"
+    note: "Historical elementary inequalities in Section 1.1; no zero-based estimates are used."
+  - title: "Mertens' Proof of Mertens' Theorem"
+    authors: ["M. B. Villarino"]
+    id: "arXiv:math/0504289"
+    type: "article"
+    location: "https://arxiv.org/abs/math/0504289"
+    relationship: "background"
+
+related_formalizations:
+  - id: "https://github.com/pw/erdosproblemaday-verification/blob/cc23c03465899ef6e784fc1b5316805ba9fb913b/690/whidden-classification-lean-rebuilt/Bridge690.lean"
+    relationship: "adapts"
+    note: >-
+      Erdos Problem a Day supplied the bridge to Formal Conjectures for reuse.
+      This version also uses the count and mode transports in our MathDB submission.
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/70ff9daba9339d32f1b828ba453acad1ed4defbb/FormalConjectures/ErdosProblems/690.lean"
+    relationship: "adapts"
+    note: "The five statements and the definitions of density, prime-factor sets and unimodality."
+  - id: "https://github.com/plby/lean-proofs/blob/8822f7ddef30fadbd92e1c6ab4ed897af356af5e/src/latest/ErdosProblems/Erdos690.lean"
+    relationship: "other"
+    note: "Prior formalization covering Cambie's range, cited by Formal Conjectures."
+  - id: "https://github.com/kimihiro64/erdos-690-prime-factor-unimodality/tree/e4d234d4fe2e75fe1de504e9cd47709f75dcc11d"
+    relationship: "builds-on"
+    note: "The author's original unconditional Lean 4.34.0 proof and MathDB density transport."
+
+status:
+  scope: >-
+    The Solution imports the complete classification of natural densities for
+    positive indices, existence at each prime and the five problem statements.
+    No unproved analytic estimate is assumed. The Challenge statements contain
+    the deliberate comparison holes. The counts below refer to the Solution.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["OpenAI Codex"]
+      framework: "Lean 4 and Mathlib"
+      tool_setup: >-
+        Jonas Whidden directed the proof development, simplified certificates
+        and chose alternate elementary arguments. Codex assisted in proof
+        development, code generation, compilation, audits and preparation of
+        this module-system port.
+      prompting_notes: "Use exact finite certificates and prove the entire infinite tail."
+  notes: >-
+    No end-to-end cost or token total was measured. Patrick White and Claude
+    supplied the independent verification bridge that this version adapts.
+
+fidelity:
+  divergences: >-
+    The Wang--Crapis descent/ascent argument is adapted to a finite/tail
+    split at 38000. A strict finite coefficient/mean comparison, elementary
+    factorial and Chebyshev estimates, smoothed Abel summation, and an
+    average-gap interval (4P,400P] replace the published Dusart input.
+    The original fixed gap/twin witnesses and cases through k=48 are retained.
+
+review:
+  status: "self-assessed"
+  notes: >-
+    Erdos Problem a Day independently rebuilt the original proof at e4d234d
+    and replayed the classification and the density module from an empty
+    environment. Its December 2026 report covers that revision and its own
+    bridge. The combined bridge was checked locally on 4.34.0. The current
+    4.35.0 submission is a separate port. No human peer review is claimed.
+
+acknowledgements: >-
+  Stijn Cambie, Shouqiao Wang, Davide Crapis, Patrick White and Claude at
+  Erdos Problem a Day, the Formal Conjectures authors, the authors of the
+  elementary analytic sources and the Lean, Mathlib, PrimeCert and
+  PrimeNumberTheoremAnd contributors.

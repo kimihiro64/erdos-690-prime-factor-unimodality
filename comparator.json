@@ -1,0 +1,19 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "PrimeFactorUnimodality.FormalConjectures.classification",
+    "PrimeFactorUnimodality.FormalConjectures.erdos_690",
+    "PrimeFactorUnimodality.FormalConjectures.erdos_690.variants.hasDensity",
+    "PrimeFactorUnimodality.FormalConjectures.erdos_690.variants.cambie_unimodal",
+    "PrimeFactorUnimodality.FormalConjectures.erdos_690.variants.cambie_not_unimodal",
+    "PrimeFactorUnimodality.FormalConjectures.erdos_690.variants.large_k"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}
