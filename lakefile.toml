@@ -16,6 +16,8 @@ rev = "v4.35.0"
 
 [[lean_lib]]
 name = "PrimeFactorUnimodality"
+# Limit each proof compiler to one worker while Lake builds independent modules.
+weakLeanArgs = ["-j1"]
 
 [[lean_lib]]
 name = "PrimeNumberTheoremAnd"
