@@ -1,13 +1,15 @@
 /-
 Ported from the local PrimeNumberTheoremAnd repository (Apache-2.0).
 Blueprint-only metadata is removed and the Euler--Maclaurin import is
-redirected to the vendored module. Mathematical proof bodies are unchanged.
+redirected to the vendored module. The Lean 4.35 port updates the logarithm
+import, a membership lemma and the indicator measurability argument.
 -/
 
 module
 
 public import Mathlib.Algebra.Group.Submonoid.BigOperators
 public import Mathlib.Algebra.Order.Field.GeomSum
+public import Mathlib.Algebra.Order.Floor.Semifield
 public import Mathlib.Analysis.Asymptotics.Lemmas
 public import Mathlib.Analysis.SpecialFunctions.Complex.Analytic
 public import Mathlib.Analysis.SpecialFunctions.Complex.LogBounds
@@ -1034,7 +1036,7 @@ theorem log_zeta_eq_sum (s : ℝ) (hs : 1 < s) :
   have hsupp : Function.support F ⊆ {n : ℕ | IsPrimePow n} := by
     intro n hn
     rw [Function.mem_support] at hn
-    simp only [Set.mem_setOf_eq]
+    simp only [Set.mem_ofPred_eq]
     by_contra hpp
     apply hn
     simp only [hF, vonMangoldt_eq_zero_iff.mpr hpp, zero_div]
@@ -1204,7 +1206,7 @@ theorem log_zeta_eq_integ_aux (s : ℝ) (hs : 1 < s) :
         (volume.restrict (Set.Ioi (1:ℝ)))
       ↔ MeasureTheory.IntegrableOn ((Set.Ici (d:ℝ)).indicator fun x => x ^ (-s))
           (Set.Ioi (1:ℝ)) volume from Iff.rfl,
-      MeasureTheory.integrableOn_indicator_iff measurableSet_Ici]
+      MeasureTheory.integrableOn_indicator_iff measurableSet_Ici.nullMeasurableSet]
     apply MeasureTheory.IntegrableOn.mono_set
       (integrableOn_Ioi_rpow_of_lt (by linarith : (-s:ℝ) < -1) (by norm_num : (0:ℝ) < 1/2))
     intro x hx

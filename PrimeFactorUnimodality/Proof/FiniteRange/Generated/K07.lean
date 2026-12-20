@@ -18,7 +18,7 @@ namespace PrimeFactorUnimodality
 
 set_option maxRecDepth 10000 in
 set_option linter.unnecessarySeqFocus false in
-private theorem consecutive73_79 : ConsecutivePrimes 73 79 := by
+theorem k07_consecutive73_79 : ConsecutivePrimes 73 79 := by
   refine ⟨by decide, by decide, by norm_num, ?_⟩
   intro m hmLeft hmRight
   interval_cases m <;> decide
@@ -26,7 +26,7 @@ private theorem consecutive73_79 : ConsecutivePrimes 73 79 := by
 
 set_option maxRecDepth 10000 in
 set_option linter.unnecessarySeqFocus false in
-private theorem consecutive79_83 : ConsecutivePrimes 79 83 := by
+theorem k07_consecutive79_83 : ConsecutivePrimes 79 83 := by
   refine ⟨by decide, by decide, by norm_num, ?_⟩
   intro m hmLeft hmRight
   interval_cases m <;> decide
@@ -41,8 +41,8 @@ def k7ExplicitRatioValley : ExplicitRatioValleyCertificate 5 where
   descentNext := 79
   ascentPrime := 79
   ascentNext := 83
-  descentConsecutive := consecutive73_79
-  ascentConsecutive := consecutive79_83
+  descentConsecutive := k07_consecutive73_79
+  ascentConsecutive := k07_consecutive79_83
   descentBeforeAscent := by norm_num
   ratioDefinedAtDescent := by
     apply le_trans (show 6 ≤ Nat.primeCounting' 14 by decide)

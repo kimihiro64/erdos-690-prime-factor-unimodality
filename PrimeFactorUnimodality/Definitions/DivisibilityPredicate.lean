@@ -1,6 +1,6 @@
 module
 
-public import Mathlib.Algebra.BigOperators.Group.List.Defs
+public import Mathlib.Algebra.Order.BigOperators.GroupWithZero.List
 public import Mathlib.Data.Nat.GCD.BigOperators
 public import Mathlib.Data.Nat.Periodic
 public import Mathlib.Data.Nat.PrimeFin

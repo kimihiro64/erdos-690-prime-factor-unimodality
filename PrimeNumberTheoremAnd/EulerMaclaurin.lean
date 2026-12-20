@@ -1,5 +1,6 @@
 module
 
+public import Mathlib.MeasureTheory.Function.Floor
 public import Mathlib.NumberTheory.AbelSummation
 
 /-! We prove the 1st order Euler-Maclaurin formula by specialising Abel summation and manipulating integrals. -/
@@ -17,7 +18,9 @@ noncomputable def B1 (x : ℝ) : ℝ := x - ⌊x⌋₊ - 1 / 2
 @[fun_prop]
 lemma aestronglyMeasurable_B1 : AEStronglyMeasurable B1 := by
   unfold B1
-  fun_prop
+  have h : Measurable (fun x : Real => (Nat.floor x : Real)) :=
+    (measurable_of_countable (fun n : Nat => (n : Real))).comp Nat.measurable_floor
+  exact ((measurable_id.sub h).sub_const (1 / 2 : Real)).aestronglyMeasurable
 
 lemma abs_B1_le_half {x : ℝ} (hx : 0 ≤ x) : |B1 x| ≤ 1 / 2 := by
   unfold B1

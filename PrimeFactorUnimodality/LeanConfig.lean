@@ -1,7 +1,7 @@
 module
 
 public import Lean.Elab.BuiltinEvalCommand
-public import Lean.LibrarySuggestions.Basic
+public meta import Lean.LibrarySuggestions.Basic
 
 @[expose] public section
 

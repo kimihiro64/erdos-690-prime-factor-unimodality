@@ -97,7 +97,7 @@ theorem alpha_mul_alphaBar (n : ℕ) :
     ext <;> norm_num [QuadraticAlgebra.re_neg, QuadraticAlgebra.im_neg,
       QuadraticAlgebra.re_ofNat, QuadraticAlgebra.im_ofNat]
   rw [hcast]
-  ext <;> norm_num [alpha, alphaBar]
+  ext <;> norm_num [alpha, alphaBar, QuadraticAlgebra.re_ofNat, QuadraticAlgebra.im_ofNat]
 
 theorem alphaBar_mul_alpha (n : ℕ) :
     alphaBar n * alpha n = (-6 : X7 n) := by
