@@ -20,6 +20,8 @@ private theorem primeAt_one : primeAt 1 = 3 := by
   rw [← show Nat.primeCounting' 3 = 1 by decide]
   exact primeAt_primeCounting' 3 (by decide)
 
+-- Reducing the prime count below 89 exceeds Lean's default recursion depth.
+set_option maxRecDepth 4096 in
 private theorem primeAt_twentyThree : primeAt 23 = 89 := by
   rw [← show Nat.primeCounting' 89 = 23 by decide]
   exact primeAt_primeCounting' 89 (by decide)
